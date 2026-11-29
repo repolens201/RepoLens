@@ -1,0 +1,18 @@
+RepoLens - GitHub Project Intelligence Platform
+
+1. Node.js 22.18+ install karein (Node.js 24 recommended).
+2. Is ZIP ko extract karein.
+3. Is folder mein terminal kholein jahan package.json hai.
+4. Ye commands chalayein:
+
+   npm ci
+   npm run dev
+
+5. Browser mein http://localhost:3002 kholein.
+
+Offline demo: Overview > Load sample evaluation.
+Live check: Pre-submission check > public GitHub repository URL enter karein.
+
+15 static pages + individual report pages aur reusable components included hain.
+README.md mein complete setup aur docs folder mein project explanation hai.
+Advanced AI/execution scans is version mein run nahin hote; supported checks README mein diye hain.

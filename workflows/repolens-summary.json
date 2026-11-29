@@ -1,0 +1,72 @@
+{
+  "name": "RepoLens - Manual Evaluation Summary",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:3002/api/workspace",
+        "options": {}
+      },
+      "id": "fetch",
+      "name": "Fetch RepoLens workspace",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const db = $input.first().json; const audits = db.audits || []; return [{ json: { generatedAt: new Date().toISOString(), projects: (db.projects || []).length, evaluations: audits.length, liveEvaluations: audits.filter(a => a.mode === 'live').length, demoEvaluations: audits.filter(a => a.mode === 'demo').length, averageScore: audits.length ? Math.round(audits.reduce((n,a) => n+a.score,0)/audits.length) : null, audits } }];"
+      },
+      "id": "summary",
+      "name": "Build evaluation summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Fetch RepoLens workspace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch RepoLens workspace": {
+      "main": [
+        [
+          {
+            "node": "Build evaluation summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
